@@ -1,0 +1,74 @@
+# CiteHorizon · 天衡
+
+[简体中文](README.zh-CN.md) · [Architecture](docs/architecture.md) · [Benchmarks and tests](docs/performance.md) · [MIT](LICENSE)
+
+**Check a manuscript, trace each discrepancy to its source and prepare a point-by-point response.** The standalone edition works in one offline HTML file. Manuscript checks, text search, draft comparison and editable Word export require no account, server or language model. The interface is in Simplified Chinese.
+
+![Manuscript checks on a fictional estuary paper](docs/images/audit.png)
+
+## Open the app
+
+| What you have | What to do |
+| --- | --- |
+| `CiteHorizon.html` | Double-click the file in a recent Edge or Chrome browser. Save your workspace before closing the tab. |
+| Portable folder | Open the HTML directly. For persistence, run `node server.mjs` in that folder and open the loopback URL printed in the terminal. |
+| Source checkout | Use Node.js 24.x, version 24.4 or newer, and run the commands below. |
+
+```sh
+npm ci
+npm run build
+```
+
+Open `dist/CiteHorizon.html` for offline use or run `npm start` for the optional local service. The HTML can travel on its own. The portable service uses Node built-ins at runtime. Keep the distribution files together when using the service.
+
+## A quick review workflow
+
+1. **Inspect one manuscript.** Click the first sample on the home page. The fictional abstract reports +0.36 °C while the results report −0.36 °C. The same document also reports 420 mm and 42 cm, which are equivalent. The report shows six potential problems and five matches. Select a sentence to see it in context.
+2. **Define the scope.** In 全文检查 select a primary manuscript and optionally include supplements from the same version. The five checks cover quantities and units, year ranges, figure and table numbers, bracketed references and common English author–year citations and conflicting abbreviation definitions. Add literal aliases under 范围与指标, one metric per line, such as `径流深 = runoff depth, annual runoff depth`.
+3. **Record a decision.** Mark a finding as reviewed or turn it into an internal revision task. The task retains up to eight excerpt links. A decision on a finding and the status of a task are tracked separately. A complete Markdown report includes the checked scope and source fingerprints.
+4. **Organize the review letter.** In 审稿意见 paste numbered comments, review the split and deselect incidental text. The importer recognizes headings such as `Reviewer #1` and `审稿人 2`, with multiline comments. Identical text under the same reviewer in the same round is skipped. Filter by round, reviewer, status or priority. You can start with the review letter alone.
+5. **Link the revision.** Add the author's response, location and optional excerpts. Select a passage in the editor or open 双稿核对 and attach a matched pair to an existing comment. A is the earlier draft and B is the revision. Confirm their order before linking.
+6. **Prepare a response sheet.** Choose a round and English, Chinese or both. The editable Word and Markdown exports retain the original comments. The author supplies the responses. Internal tasks, private notes and attachment names are excluded. Quoted revisions are opt-in. Export includes all external comments for the selected round regardless of list filters. An incomplete response, missing revision location or unfinished status triggers a draft warning.
+
+![Review rounds, editorial replies and original excerpts](docs/images/board.png)
+
+## Recover comments from a response letter
+
+In the batch import dialog, load a DOCX or paste plain text. Word OOXML packages with a .doc suffix are also accepted. Binary DOC files need conversion. Letter mode separates numbered comments from common reply openings. General remarks and English replies are opt-in. Imported replies require review. Verify boundaries, as well as tables and figures, against the original letter.
+
+## Search, compare and keep evidence
+
+Use Ctrl / ⌘ + K to search the selected files. Double quotes request a literal phrase such as `"soil moisture"`. Pin a passage, add a note and export Markdown with page or passage references, SHA-256 fingerprints and the current conversation. The draft comparison tool pairs measurements by matching their surrounding text. Repeated or heavily rewritten sentences may remain unpaired.
+
+![Two fictional versions with changes in sign, magnitude and units](docs/images/review.png)
+
+[Search](docs/images/search.png) · [Evidence notes](docs/images/pins.png) · [Mobile comparison](docs/images/mobile-review.png)
+
+## What gets saved
+
+Standalone sessions live in memory. Choose 保存工作区 and then 下载工作区. Reopen the resulting `.citehorizon` file from a fresh page with 打开工作区. Version 1.2 reads the earlier workspace format. A workspace includes extracted text, file metadata, bookmarks, annotations, reviewer records, private notes, custom indicators and review marks. Keep original files separately. Export chats and reports as needed. Reports can be regenerated by checking the same scope again.
+
+The optional local service defaults to [127.0.0.1:4317](http://127.0.0.1:4317) and stores data under `.data/`. SQLite and workspace exports are plaintext. Keep them private. Removing a document removes its linked excerpts and bookmarks while retaining authored comments, responses and notes. Use one editing tab. If a write conflict occurs, back up that tab before reloading.
+
+## Limits
+
+Only import trusted text PDFs, DOCX body text and UTF-8 TXT or Markdown. Scans require OCR. Each file is limited to 20 MiB, 250 PDF pages, 500,000 extracted characters and 600 passages. A library can contain 4,000 passages. A review workspace can contain 500 entries and up to 8 MiB of review data.
+
+Checks surface candidates for human review. A single occurrence cannot establish agreement. Group definitions, rounded results, compound units, equations, complex tables, text inside images and PDF reading order may cause misses or false matches. Numbered reference checks look for square brackets and numbered entries. Verify the science and every submission detail against the original.
+
+## Optional local models
+
+For local question answering or embeddings, install trusted local [Ollama](https://ollama.com/) models. Downloading models requires a network connection. The defaults can be installed with the following commands.
+
+```sh
+ollama pull qwen3
+ollama pull nomic-embed-text
+```
+
+Refresh the model status. The layers icon requests embeddings for an individual file. For generation the local model receives the question and selected source passages. Reviewer records and private notes are kept out of prompts. Check the answer and references before using them.
+
+## Development and license
+
+Run `npm run check`, `npm run test:browser` and `npm run test:connected`. See [measured workloads](docs/performance.md) for commands, timing boundaries and environment details.
+
+Project code is distributed under the [MIT License](LICENSE). Bundled components retain their own [license notices](THIRD_PARTY_NOTICES.txt).

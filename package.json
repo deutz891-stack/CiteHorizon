@@ -1,0 +1,41 @@
+{
+  "name": "citehorizon",
+  "version": "1.2.0",
+  "description": "Offline manuscript checks, reviewer responses and traceable evidence in a single HTML file.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.4"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node dist/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:api": "node tests/api.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:connected": "node tests/connected.mjs",
+    "format": "prettier --write src scripts tests",
+    "bench": "tsx scripts/benchmark.ts",
+    "bench:browser": "tsx scripts/browser-benchmark.ts",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:api"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "lucide-react": "0.563.0",
+    "pdfjs-dist": "5.7.284",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.62.1",
+    "prettier": "3.6.2",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}

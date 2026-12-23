@@ -1,0 +1,19 @@
+CiteHorizon · 天衡 1.2.0
+
+直接双击 CiteHorizon.html 即可使用。建议使用新版 Edge 或 Chrome。全文检查、审稿意见、查原文、双稿核对和证据夹都可以离线使用。
+
+先从首页体验虚构示例。使用自己的论文时，在「全文检查」中指定主稿，可在「范围与指标」中加入同版本的补充文件。点原句查看上下文。数字、单位、时段、图表、文献和缩写提示需要人工复核。程序不会改动原件。
+
+在「审稿意见 → 批量导入」可读取 Word 回复信。已含作者回复时，请勾选回复信模式。默认提取编号意见，可勾选导入编号前总评。可选带入英文回复，请复核分段及表格。
+
+在「审稿意见」中可以新增意见，或粘贴并预览拆分结果。回复由作者填写。导出 Word 或 Markdown 时按选定轮次汇总外部意见，排除自查任务和内部备注。勾选后才会附上修改前后的原句。
+
+单文件版只在当前标签页保留内容。关闭前请点击「保存工作区」和「下载工作区」。重新打开空白页面后选择「打开工作区」。工作区含提取文字、摘录、审稿记录和私人备注，未加密，请勿对外发送。附件和问答不会随工作区保存，检查报告可重新生成。
+
+如需自动保存，可在本文件夹使用 Node.js 24.4 以上的 24.x 版本运行 node server.mjs，打开终端显示的 127.0.0.1 地址。按 Ctrl+C 停止。本机 SQLite 数据保存在 .data 目录，模型为可选功能。多窗口写入如遇冲突，可先备份当前内容再刷新。
+
+支持带文字层的 PDF、DOCX 正文及 UTF-8 TXT 和 Markdown。扫描件需先 OCR。只导入可信资料。
+
+项目许可证见 LICENSE，第三方组件声明见 THIRD_PARTY_NOTICES.txt。
+
+Open CiteHorizon.html in a recent Edge or Chrome browser. Save a workspace before closing the tab. The optional Node service uses node server.mjs. Keep workspace files, exports and the .data folder private.
